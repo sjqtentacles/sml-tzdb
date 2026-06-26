@@ -6,5 +6,9 @@ sig
   type instant = { year : int, month : int, day : int, hour : int, minute : int }
 
   val offsetMinutes : zone -> instant -> int
-  val utcOffset : zone -> instant -> string
+  val utcOffset     : zone -> instant -> string   (* e.g. "-0500", "+0530" *)
+  val isDst         : zone -> instant -> bool
+  val abbreviation  : zone -> instant -> string    (* EST/EDT, GMT/BST, CET/CEST, ... *)
+  val listZones     : unit -> zone list
+  val knownZone     : zone -> bool
 end
