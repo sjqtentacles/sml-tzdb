@@ -84,6 +84,39 @@ make all-tests   # both
 make clean
 ```
 
+## Example
+
+`make example` builds and runs [`examples/demo.sml`](examples/demo.sml), which
+looks up UTC offsets, DST status, and abbreviations for seven zones at two
+fixed civil instants — no system clock is read (output is byte-identical
+under MLton and Poly/ML):
+
+```
+=== sml-tzdb demo ===
+
+known zones     = 11
+knownZone "Asia/Tokyo"   = true
+knownZone "Mars/Olympus" = false
+
+-- 2024-07-04 12:00 (northern-hemisphere summer) --
+  UTC                 offset=+0000  (0 min)  dst=false  abbr=UTC
+  America/New_York    offset=-0400  (~240 min)  dst=true  abbr=EDT
+  America/Los_Angeles offset=-0700  (~420 min)  dst=true  abbr=PDT
+  Europe/London       offset=+0100  (60 min)  dst=true  abbr=BST
+  Europe/Berlin       offset=+0200  (120 min)  dst=true  abbr=CEST
+  Asia/Kolkata        offset=+0530  (330 min)  dst=false  abbr=IST
+  Asia/Tokyo          offset=+0900  (540 min)  dst=false  abbr=JST
+
+-- 2024-01-15 12:00 (northern-hemisphere winter) --
+  UTC                 offset=+0000  (0 min)  dst=false  abbr=UTC
+  America/New_York    offset=-0500  (~300 min)  dst=false  abbr=EST
+  America/Los_Angeles offset=-0800  (~480 min)  dst=false  abbr=PST
+  Europe/London       offset=+0000  (0 min)  dst=false  abbr=GMT
+  Europe/Berlin       offset=+0100  (60 min)  dst=false  abbr=CET
+  Asia/Kolkata        offset=+0530  (330 min)  dst=false  abbr=IST
+  Asia/Tokyo          offset=+0900  (540 min)  dst=false  abbr=JST
+```
+
 ## Project layout
 
 ```
