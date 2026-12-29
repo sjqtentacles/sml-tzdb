@@ -36,6 +36,9 @@ val a : string = Tzdb.abbreviation "America/New_York"
 (* Discovery *)
 val zs : string list = Tzdb.listZones ()
 val k  : bool = Tzdb.knownZone "Asia/Tokyo"   (* true *)
+
+(* First year with historically correct answers *)
+val y  : int option = Tzdb.validFrom "Europe/Paris"   (* SOME 1970 *)
 ```
 
 ## Types
@@ -49,15 +52,19 @@ type instant = { year : int, month : int, day : int,
 ## Known limitations
 
 - **Not the IANA database.** Only the zones listed above are known, and their
-  rules are hand-coded, not loaded from `tzdata`. Historical rule changes (e.g.
-  pre-2007 US DST dates) are **not** represented — the current rules are applied
-  to every year.
-- **Exact transitions, current rules.** US DST = 2nd Sunday of March 02:00 to
-  1st Sunday of November 02:00; EU DST = last Sunday of March to last Sunday of
+  rules are hand-coded, not loaded from `tzdata`.
+- **History starts at `validFrom`.** Past rule changes are represented from 1970
+  on for the US and European zones and `Asia/Shanghai` (US rules of 1974, 1975,
+  1976, 1987 and 2007; national European rules before the common EU ones of
+  1996; British Standard Time to 1971; Chinese DST in 1986-1991), from 1946 for
+  `Asia/Kolkata` and from 1952 for `Asia/Tokyo`. Earlier instants are answered
+  by extending the oldest rule backwards and may be wrong; `Tzdb.validFrom`
+  tells you the year. The current rules are applied to every future year.
+- **Exact transitions.** Current US DST = 2nd Sunday of March 02:00 to 1st
+  Sunday of November 02:00; EU DST = last Sunday of March to last Sunday of
   October, computed with a real weekday calculation (Sakamoto). Instants within
   the one-hour transition window are not specially disambiguated.
-- Fixed-offset zones (`Asia/Kolkata` +05:30, `Asia/Tokyo` +09:00,
-  `Asia/Shanghai` +08:00, `UTC`) have no DST and are always exact.
+- `UTC`, `Asia/Kolkata` (+05:30) and `Asia/Tokyo` (+09:00) have a fixed offset.
 - Civil instants are interpreted as **wall-clock time** in the given zone.
 - Zone names are case-sensitive; unknown zones return offset 0 / abbreviation
   `"UTC"` and `isDst = false` rather than raising. `month` is 1-indexed.
@@ -127,7 +134,7 @@ lib/github.com/sjqtentacles/sml-tzdb/
   tzdb.sml     compiled timezone rules + offset lookup
   tzdb.mlb
 test/
-  test.sml     known-city offset tests (winter and summer)
+  test.sml     known-city, era-boundary and far-future tests
 ```
 
 ## License
