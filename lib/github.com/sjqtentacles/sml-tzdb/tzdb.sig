@@ -11,4 +11,10 @@ sig
   val abbreviation  : zone -> instant -> string    (* EST/EDT, GMT/BST, CET/CEST, ... *)
   val listZones     : unit -> zone list
   val knownZone     : zone -> bool
+
+  (* The first year from which the answers above follow the zone's real
+     history. Earlier instants still get an answer, by extending the oldest
+     rule backwards, but it may be wrong. NONE when there is no such bound
+     (UTC, and unknown zones, which are treated as UTC). *)
+  val validFrom     : zone -> int option
 end
